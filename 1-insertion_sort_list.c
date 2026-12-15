@@ -1,6 +1,9 @@
 #include "sort.h"
 /**
+ * insertion_sort_list - Sorts a list using insertion sort.
+ * @list: Pointer to pointer to the head of the list.
  *
+ * Return: nothing.
  */
 void insertion_sort_list(listint_t **list)
 {
@@ -8,60 +11,57 @@ void insertion_sort_list(listint_t **list)
 	listint_t *head;
 	listint_t *cmp;
 	listint_t *next_boundary;
-	
-	if (!*list)
+
+	if (!*list || (*list)->next == NULL)
 		return;
-	if ((*list)->next == NULL)
-		return;
-	
 	boundary = (*list)->next;
 	head = *list;
-	
 	while (boundary != NULL)
 	{
 		next_boundary = boundary->next;
 		cmp = boundary->prev;
-
 		while (cmp != NULL)
 		{
 			if (cmp->n < boundary->n)
 			{
-				insert_node(boundary, cmp, cmp->next);
-				print_list(head);
+				insert_node(&boundary, &cmp);
 				break;
 			}
 			else if (cmp->prev == NULL)
-			{	
-				insert_node(boundary, NULL, cmp);
+			{
+				boundary->prev->next = boundary->next;
+				if (boundary->next)
+					boundary->next->prev = boundary->prev;
+				cmp->prev = boundary;
+				boundary->next = cmp;
+				boundary->prev = NULL;
 				head = boundary;
-				print_list(head);
 				break;
 			}
 			cmp = cmp->prev;
 		}
+		print_list(head);
 		boundary = next_boundary;
 	}
 	*list = head;
-}	
+}
 
 /**
  * insert_node - Inserts a node between two existing nodes
- * @node: Pointer to the node to insert
- * @before: Pointer to the previous node
- * @after: Pointer to the next node
+ * @node: The node to insert
+ * @before: The node to insert after
  *
  * Return: nothing.
  */
-void insert_node(listint_t *node, listint_t *before, listint_t *after)
+void insert_node(listint_t **node, listint_t **before)
 {
-	if (node->prev)
-		node->prev->next = node->next;
-	if (node->next)
-		node->next->prev = node->prev;
-	node->next = after;
-	node->prev = before;
-	if (after)
-		after->prev = node;
-	if (before)
-		before->next = node;
+	if ((*before)->next == *node)
+		return;
+	if ((*node)->next)
+		(*node)->next->prev = (*node)->prev;
+	(*node)->prev->next = (*node)->next;
+	(*before)->next->prev = *node;
+	(*node)->next = (*before)->next;
+	(*before)->next = *node;
+	(*node)->prev = *before;
 }
