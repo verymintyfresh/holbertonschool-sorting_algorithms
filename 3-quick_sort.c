@@ -27,11 +27,10 @@ void quick_sort_partition(int *array, size_t size, size_t low, size_t high)
 {
 	size_t pivot;
 
-	if (low >= high)
+	if (low >= high || low > size || high > size)
 		return;
 
 	pivot = find_pivot(array, size, low, high);
-	printf("Got new pivot: %d\n", (int)pivot);
 
 	quick_sort_partition(array, size, low, pivot - 1);
 	quick_sort_partition(array, size, pivot + 1, high);
@@ -58,7 +57,7 @@ size_t find_pivot(int *array, size_t size, size_t low, size_t high)
 	j = low;
 	while (j < high)
 	{
-		if (array[j] < pivot)
+		if (array[j] <= pivot)
 		{
 			tmp = array[j];
 			array[j] = array[i];
