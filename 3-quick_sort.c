@@ -59,17 +59,24 @@ size_t find_pivot(int *array, size_t size, size_t low, size_t high)
 	{
 		if (array[j] <= pivot)
 		{
-			tmp = array[j];
-			array[j] = array[i];
-			array[i] = tmp;
+			if (array[j] != array[i])
+			{
+				tmp = array[j];
+				array[j] = array[i];
+				array[i] = tmp;
+				print_array(array, size);
+			}
 			i++;
-			print_array(array, size);
 		}
 		j++;
 	}
 
-	tmp = array[i];
-	array[i] = array[high];
-	array[high] = tmp;
+	if (array[i] != array[high])
+	{
+		tmp = array[i];
+		array[i] = array[high];
+		array[high] = tmp;
+		print_array(array, size);	
+	}
 	return (i);
 }
