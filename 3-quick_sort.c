@@ -71,6 +71,5 @@ size_t find_pivot(int *array, size_t size, size_t low, size_t high)
 	tmp = array[i];
 	array[i] = array[high];
 	array[high] = tmp;
-	print_array(array, size);
 	return (i);
 }
