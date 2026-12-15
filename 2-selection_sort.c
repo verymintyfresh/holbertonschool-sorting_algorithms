@@ -10,15 +10,16 @@ void selection_sort(int *array, size_t size)
 {
 	size_t i;
 	size_t j;
+	size_t min_index;
 	int tmp;
 
+	if (!array || size < 2)
+		return;
+
 	i = 0;
-
-
 	while (i < size - 1)
 	{
-		size_t min_idx = i;
-
+		min_idx = i;
 		j = i + 1;
 
 		while (j < size)
@@ -29,10 +30,13 @@ void selection_sort(int *array, size_t size)
 			}
 			j++;
 		}
-		tmp = array[i];
-		array[i] = array[min_idx];
-		array[min_idx] = tmp;
-		print_array(array, size);
+		if (min_indx != i)
+		{
+			tmp = array[i];
+			array[i] = array[min_idx];
+			array[min_idx] = tmp;
+			print_array(array, size);
+		}
 		i++;
 	}
 }
