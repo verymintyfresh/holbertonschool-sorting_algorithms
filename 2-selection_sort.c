@@ -2,7 +2,7 @@
 /**
  * selection_sort - Sorts an array by selecting electing elements
  * @array: pointer to the array to sort
- * @size: size of the array 
+ * @size: size of the array
  *
  * Return: Void
  */
@@ -11,18 +11,18 @@ void selection_sort(int *array, size_t size)
 	size_t i;
 	size_t j;
 	int tmp;
-	
+
 	i = 0;
 
 
 	while (i < size - 1)
 	{
 		size_t min_idx = i;
-		
+
 		j = i + 1;
 
 		while (j < size)
-		{	
+		{
 			if (array[j] < array[min_idx])
 			{
 				min_idx = j;
@@ -32,7 +32,7 @@ void selection_sort(int *array, size_t size)
 		tmp = array[i];
 		array[i] = array[min_idx];
 		array[min_idx] = tmp;
-		print_array(array,size);
+		print_array(array, size);
 		i++;
 	}
 }
