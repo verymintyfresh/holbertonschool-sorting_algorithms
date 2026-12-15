@@ -26,23 +26,13 @@ void insertion_sort_list(listint_t **list)
 		{
 			if (cmp->n < boundary->n)
 			{
-				boundary->prev->next = boundary->next;
-				boundary->next->prev = boundary->prev;
-				boundary->next = cmp->next;
-				boundary->prev = cmp;
-				cmp->next = boundary; 
-				boundary->next->prev = boundary;
+				insert_node(boundary, cmp, cmp->next);
 				print_list(head);
 				break;
 			}
 			else if (cmp->prev == NULL)
 			{	
-				boundary->prev->next = boundary->next;
-				if (boundary->next)
-					boundary->next->prev = boundary->prev;
-				cmp->prev = boundary;
-				boundary->next = cmp;
-				boundary->prev = NULL;
+				insert_node(boundary, NULL, cmp);
 				head = boundary;
 				print_list(head);
 				break;
@@ -53,3 +43,25 @@ void insertion_sort_list(listint_t **list)
 	}
 	*list = head;
 }	
+
+/**
+ * insert_node - Inserts a node between two existing nodes
+ * @node: Pointer to the node to insert
+ * @before: Pointer to the previous node
+ * @after: Pointer to the next node
+ *
+ * Return: nothing.
+ */
+void insert_node(listint_t *node, listint_t *before, listint_t *after)
+{
+	if (node->prev)
+		node->prev->next = node->next;
+	if (node->next)
+		node->next->prev = node->prev;
+	node->next = after;
+	node->prev = before;
+	if (after)
+		after->prev = node;
+	if (before)
+		before->next = node;
+}
