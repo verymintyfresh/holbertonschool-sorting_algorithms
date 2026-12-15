@@ -7,10 +7,8 @@
  */
 void insertion_sort_list(listint_t **list)
 {
-	listint_t *boundary;
-	listint_t *head;
-	listint_t *cmp;
-	listint_t *next_boundary;
+	listint_t *boundary, *head, *cmp, *next_boundary;
+	int swapped;
 
 	if (!*list || (*list)->next == NULL)
 		return;
@@ -22,10 +20,12 @@ void insertion_sort_list(listint_t **list)
 		cmp = boundary->prev;
 		while (cmp != NULL)
 		{
+			swapped = 0;
 			if (cmp->n < boundary->n)
 			{
-				insert_node(&boundary, &cmp);
-				print_list(head);
+				swapped = insert_node(&boundary, &cmp);
+				if (swapped)
+					print_list(head);
 				break;
 			}
 			else if (cmp->prev == NULL)
@@ -54,10 +54,10 @@ void insertion_sort_list(listint_t **list)
  *
  * Return: nothing.
  */
-void insert_node(listint_t **node, listint_t **before)
+int insert_node(listint_t **node, listint_t **before)
 {
 	if ((*before)->next == *node)
-		return;
+		return (0);
 	if ((*node)->next)
 		(*node)->next->prev = (*node)->prev;
 	(*node)->prev->next = (*node)->next;
@@ -65,4 +65,5 @@ void insert_node(listint_t **node, listint_t **before)
 	(*node)->next = (*before)->next;
 	(*before)->next = *node;
 	(*node)->prev = *before;
+	return (1);
 }
