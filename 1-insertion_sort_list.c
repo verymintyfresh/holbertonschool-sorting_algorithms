@@ -25,6 +25,7 @@ void insertion_sort_list(listint_t **list)
 			if (cmp->n < boundary->n)
 			{
 				insert_node(&boundary, &cmp);
+				print_list(head);
 				break;
 			}
 			else if (cmp->prev == NULL)
@@ -36,11 +37,11 @@ void insertion_sort_list(listint_t **list)
 				boundary->next = cmp;
 				boundary->prev = NULL;
 				head = boundary;
+				print_list(head);
 				break;
 			}
 			cmp = cmp->prev;
 		}
-		print_list(head);
 		boundary = next_boundary;
 	}
 	*list = head;
