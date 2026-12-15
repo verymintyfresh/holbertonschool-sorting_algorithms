@@ -26,7 +26,7 @@ void selection_sort(int *array, size_t size)
 		{
 			if (array[j] < array[min_index])
 			{
-				min_idx = j;
+				min_index = j;
 			}
 			j++;
 		}
