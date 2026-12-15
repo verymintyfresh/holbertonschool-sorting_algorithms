@@ -19,22 +19,22 @@ void selection_sort(int *array, size_t size)
 	i = 0;
 	while (i < size - 1)
 	{
-		min_idx = i;
+		min_index = i;
 		j = i + 1;
 
 		while (j < size)
 		{
-			if (array[j] < array[min_idx])
+			if (array[j] < array[min_index])
 			{
 				min_idx = j;
 			}
 			j++;
 		}
-		if (min_indx != i)
+		if (min_index != i)
 		{
 			tmp = array[i];
-			array[i] = array[min_idx];
-			array[min_idx] = tmp;
+			array[i] = array[min_index];
+			array[min_index] = tmp;
 			print_array(array, size);
 		}
 		i++;
